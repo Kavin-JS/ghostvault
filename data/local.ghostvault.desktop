@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=GhostVault
+Comment=Password-protected vault with self-destruct
+Exec=ghostvault
+Icon=ghostvault
+Terminal=false
+Categories=Utility;Security;
+StartupWMClass=local.ghostvault
