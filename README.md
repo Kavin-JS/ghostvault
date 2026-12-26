@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-A small desktop app that keeps your files in a password-protected vault and **destroys the vault after 4 wrong passwords**. Open the app, enter your password, and your files are inside. Built with Qt6/QML in a Material You dark style, so it looks at home on Hyprland setups like Caelestia.
+I built GhostVault, a small desktop app that keeps your files in a password-protected vault and **destroys the vault after 4 wrong passwords**. Open the app, enter your password, and your files are inside. I made it with Qt6/QML in a Material You dark style, so it looks at home on Hyprland setups like Caelestia.
 
 | First run | Unlocked | Wrong password |
 |---|---|---|
@@ -171,3 +171,10 @@ The crypto and vault logic is in `src/ghostvault/core.py` (no GUI imports, fully
 </p>
 
 MIT, see [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  Built by me, <a href="https://github.com/Kavin-JS">Kavin J S</a>.<br>
+  <a href="https://kavinjs.me">Portfolio</a> · <a href="https://www.linkedin.com/in/kavinjs/">LinkedIn</a> · <a href="https://leetcode.com/u/kavinjs/">LeetCode</a> · <a href="mailto:kavinjs.dev@gmail.com">Email</a>
+</p>
