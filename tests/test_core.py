@@ -103,6 +103,17 @@ def test_symlinks_are_dereferenced_not_stored(tmp_path):
     assert (out / "link").read_text() == "data"
 
 
+def test_fifo_in_vault_does_not_make_it_unopenable(tmp_path):
+    src, out = tmp_path / "src", tmp_path / "out"
+    src.mkdir(), out.mkdir()
+    (src / "a.txt").write_text("hi")
+    os.mkfifo(src / "pipe")
+    vault = str(tmp_path / "v")
+    core.write_atomic(vault, core.encrypt_dir(str(src), "correct horse battery"))
+    core.extract_to(core.open_vault(vault, "correct horse battery"), str(out))
+    assert (out / "a.txt").read_text() == "hi"
+
+
 def _make(tmp_path, src):
     p = tmp_path / "v.bin"
     core.write_atomic(str(p), core.encrypt_dir(str(src), PW))
