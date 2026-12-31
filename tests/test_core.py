@@ -135,6 +135,15 @@ def test_shred_dir_removes_tree(tmp_path):
     assert not d.exists()
 
 
+def test_shred_dir_removes_read_only_folders(tmp_path):
+    work = tmp_path / "work"
+    (work / "ro").mkdir(parents=True)
+    (work / "ro" / "secret").write_text("x")
+    (work / "ro").chmod(0o500)
+    core.shred_dir(str(work))
+    assert not work.exists()
+
+
 def test_vault_path_env_override(monkeypatch, tmp_path):
     monkeypatch.setenv("GHOSTVAULT_FILE", str(tmp_path / "x.bin"))
     assert core.vault_path() == str(tmp_path / "x.bin")
