@@ -59,7 +59,9 @@ def encrypt_dir(src_dir: str, password: str) -> bytes:
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz", dereference=True) as t:
         for name in sorted(os.listdir(src_dir)):
-            t.add(os.path.join(src_dir, name), arcname=name)
+            # FIFOs/devices would be stored, then refused on extract: vault unopenable.
+            t.add(os.path.join(src_dir, name), arcname=name,
+                  filter=lambda i: i if i.isreg() or i.isdir() else None)
     salt, nonce = os.urandom(SALT_LEN), os.urandom(NONCE_LEN)
     ct = AESGCM(_key(password, salt)).encrypt(nonce, buf.getvalue(), None)
     return b"\x00" + salt + nonce + ct
