@@ -145,6 +145,10 @@ def extract_to(pt: bytes, dest: str) -> None:
 def shred_dir(path: str) -> None:
     """Zero-fill files, then remove the tree (the working dir lives in RAM)."""
     for root, _, files in os.walk(path):
+        try:
+            os.chmod(root, 0o700)  # a read-only folder would keep its plaintext
+        except OSError:
+            pass
         for fn in files:
             p = os.path.join(root, fn)
             try:
