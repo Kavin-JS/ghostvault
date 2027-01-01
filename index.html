@@ -1,100 +1,112 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GhostVault · Kavin J S</title>
-<meta name="description" content="A desktop file vault that destroys itself after 4 wrong passwords.">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap">
-<style>/* Hallmark · shape: Manual · genre: atmospheric · theme: Terminal (by request) · redesign: full
- * hero: Split · nav: edge-aligned · footer: source row · imagery: the app’s screenshots and a typed ghost · signature: the typed ghost and its four attempt markers
- * axes: dark/mono/chromatic-green · posture: committed · contrast: pass · fold: pass · copy: verbatim · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: V, no photograph exists to print as glyphs, so one typed drawing carries the hero */
-/* Hallmark · waive 77 · section holds the file layout and its note · no copy is added under verbatim */
-/* Hallmark · waive 79 · CTA visible at 1280x800 · hero is centred in the screen */
-@import url("./tokens.css");
-@import url("./base.css");
-html{scroll-behavior:smooth}
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);padding-block:var(--space-xs)}
-.top a{display:inline-flex;align-items:center;min-height:44px}
-.btns{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-lg)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--space-lg);border:1px solid currentColor;border-radius:var(--radius-card);background:transparent;color:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out),transform var(--dur-micro) var(--ease-out)}
-.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.sec{padding-block:var(--section-gap-s)}
-.sec h2{margin-bottom:var(--space-xl)}
-.rows{list-style:none;margin:0;padding:0}
-.hero{display:grid;gap:var(--space-2xl);align-items:center;min-height:calc(100svh - 5rem);padding-block:var(--space-2xl)}
-pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-
-body{font-stretch:var(--stretch-body);font-variant-numeric:tabular-nums;line-height:1.65}
-h1,h2{font-stretch:var(--stretch-display);line-height:1.12}
-.top{border-bottom:1px solid var(--color-rule);color:var(--color-muted);font-size:var(--text-sm)}
-a:hover{color:var(--color-accent)}
-.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.hero>div{width:100%;min-width:0}
-.name{max-width:38rem;width:100%;min-width:0}
-h1{white-space:nowrap;display:block;width:max-content;max-width:none}
-.lead{margin-top:var(--space-lg);max-width:34ch;color:var(--color-ink-2)}
-.ghost{justify-self:center;font:500 var(--text-2xl)/1.25 var(--font-body);color:var(--color-accent);white-space:pre;overflow:hidden;max-width:100%}
-.btn:hover{background:var(--color-paper-3)}
-.btn--primary{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink)}
-.btn--primary:hover{background:var(--color-ink);color:var(--color-accent-ink)}
-.sec{border-top:1px solid var(--color-rule)}
-.thin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--gap-columns)}
-.try{background:var(--color-paper-2);border:1px solid var(--color-rule);padding:var(--space-xl)}
-#msg{font-size:var(--text-display-s);font-stretch:var(--stretch-display);line-height:1.2;max-width:24ch;min-height:2.4em}
-.try .note{margin-top:var(--space-lg);color:var(--color-muted);font-size:var(--text-sm)}
-.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--space-2xs) var(--gap-columns);padding-block:var(--space-lg);border-top:1px solid var(--color-rule)}
-.rows li:first-child{border-color:var(--color-rule-2)}
-.term{font-size:var(--text-title);font-stretch:var(--stretch-display);color:var(--color-accent);line-height:1.3}
-.warn li{background:var(--color-paper-2);padding-inline:var(--space-md)}
-pre{font:400 var(--text-md)/1.9 var(--font-body);background:var(--color-paper-2);border:1px solid var(--color-rule);padding:var(--space-xl) var(--space-lg)}
-.file{overflow-x:auto;white-space:pre;color:var(--color-accent);font-size:var(--text-lg);margin-bottom:var(--space-lg)}
-.note{margin-top:var(--space-lg)}
-code{font-family:var(--font-body);color:var(--color-accent)}
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-columns);align-items:start}
-.shots figure{margin:0}.shots img{width:100%;border:1px solid var(--color-rule-2)}
-figcaption,.by{margin-top:var(--space-sm);color:var(--color-muted);font-size:var(--text-sm)}
-.by{margin-top:var(--space-xl)}
-@media(max-width:60rem){.hero,.shots,.thin{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}}
-@media(max-width:40rem){h1[data-fit]{font-size:var(--text-display-s)!important}.rows li{grid-template-columns:minmax(0,1fr)}.try{padding:var(--space-md)}.ghost{font-size:var(--text-md)}.file{font-size:var(--text-xs)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<header id="top"><div class="container top"><span>Linux desktop app, Python, Qt6</span><a href="https://github.com/Kavin-JS/ghostvault">GitHub</a></div>
-<div class="container hero"><div class="name"><h1 data-fit>GhostVault</h1><p class="lead">A file vault I built that destroys itself after 4 wrong passwords.</p><div class="btns"><a class="btn btn--primary" href="https://github.com/Kavin-JS/ghostvault">Source</a></div></div>
-<div class="ghost" role="img" aria-label="A ghost holding a padlock above four attempt markers">      .-""""""-.
-    .'          '.
-   /    ()  ()    \
-   |     .--.     |
-   |    | .. |    |
-   |   +------+   |
-   |   | [##] |   |
-   |   +------+   |
-   |              |
-   ^v^v^v^v^v^v^v^
-
-  (o)  (o)  (o)  (#)</div></div></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhostVault · Kavin J S</title><meta name="description" content="A desktop file vault that destroys itself after 4 wrong passwords."><link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{--lilac:#d0bcff;--ink:#1c1233;--night:#141218;--card:#2b2930;--paper:#f3eefc;--rose:#f2b8b5;--blood:#601410;--grape:#4f2fa8;--big:"Bagel Fat One",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--paper);font:400 21px/1.5 Figtree,system-ui,sans-serif}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1300px;margin:auto;padding:0 clamp(20px,4vw,52px)}
+h1,h2{font-family:var(--big);font-weight:400;line-height:1}
+h2{font-size:clamp(46px,7vw,104px);text-wrap:balance}
+a{color:inherit}:focus-visible{outline:4px solid #ff9d5c;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:30px;border:3px solid currentColor;background:none;color:inherit;font:800 19px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--ink);border-color:var(--ink);color:var(--lilac)}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.4;cursor:default;transform:none}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+header{background:var(--lilac);color:var(--ink);min-height:100svh;display:flex;align-items:center;padding:28px 0}
+header .wrap{width:100%}
+h1{font-size:min(17vw,236px);white-space:nowrap;text-align:center;line-height:.92}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:16px}
+.lead{font-size:clamp(23px,2.3vw,32px);font-weight:600;line-height:1.3;max-width:24ch}
+.stage .row{margin-top:22px}
+.ghost{display:block;margin:auto;width:100%;height:clamp(420px,62svh,660px);fill:var(--ink)}
+.skin{fill:var(--grape);transition:opacity .5s}
+.bytes{fill:var(--lilac);font:2.7px ui-monospace,monospace;white-space:pre}
+.outline{stroke:var(--ink);stroke-width:.8;stroke-dasharray:2 1.4;opacity:0}
+.gone .skin,.gone .bytes{opacity:0}.gone .outline{opacity:1}.gone .ghost circle,.gone .ghost rect,.gone .ghost path[stroke]{opacity:.25}
+.bytes,.ghost circle,.ghost rect{transition:opacity .5s}
+form{margin-top:26px;background:var(--night);color:var(--paper);border-radius:32px;padding:24px;max-width:520px}
+form label{display:block;font-weight:800;margin-bottom:4px}
+form small{display:block;color:#cac4d0;font-size:17px;margin-bottom:12px}
+.entry{display:flex;gap:10px}
+input{flex:1;min-width:0;height:56px;border:2px solid #938f99;border-radius:18px;background:var(--card);color:inherit;font:400 20px Figtree,sans-serif;padding:0 18px}
+form .btn{background:var(--lilac);border-color:var(--lilac);color:#381e72}
+.dots{display:flex;gap:12px;margin:16px 0 8px}.dots i{width:22px;height:22px;border-radius:50%;background:var(--lilac);transition:background .2s}.dots i.spent{background:var(--blood)}
+#msg{min-height:3em;font-size:18px}#msg.bad{color:var(--rose)}
+.nojs form{display:none}
+.sec{padding:110px 0}
+.intro{max-width:34ch;margin-top:22px;font-size:clamp(21px,2vw,27px)}
+.file{display:flex;margin-top:56px;color:var(--ink);font-weight:600;line-height:1.25}
+.file div{padding:24px 20px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.file b{font:400 clamp(54px,7vw,100px)/.9 var(--big)}
+.file div:nth-child(1){background:var(--rose);flex:1 1 0;border-radius:34px 0 0 34px}
+.file div:nth-child(2){background:var(--lilac);flex:1.25 1 0}
+.file div:nth-child(3){background:#a98ff0;flex:1.15 1 0}
+.file div:nth-child(4){background:var(--paper);flex:3 1 0;border-radius:0 34px 34px 0}
+.order{background:var(--grape)}
+ol{list-style:none;counter-reset:s;margin-top:48px}
+ol li{counter-increment:s;display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;border-top:3px solid var(--lilac);padding:22px 0;font-size:clamp(23px,2.8vw,38px);font-weight:600;line-height:1.25}
+ol li::before{content:counter(s);font:400 76px/1 var(--big);color:var(--lilac)}
+.screens{background:var(--paper);color:var(--ink);padding-bottom:0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,40px);margin-top:56px;align-items:end}
+figure img{width:100%;border-radius:28px 28px 0 0}
+figcaption{font-weight:800;padding:14px 4px 20px}
+.trio figure:nth-child(2){padding-bottom:70px}.trio figure:nth-child(2) img{border-radius:28px}
+.keeps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px;margin-top:40px}
+.keeps div{border-top:3px solid var(--lilac);padding:28px 0}
+.keeps h3{font:400 clamp(34px,3.6vw,52px)/1.05 var(--big);color:var(--lilac);margin-bottom:10px}
+.limits{background:var(--rose);color:var(--blood)}
+.limits p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 40px;border-top:3px solid var(--blood);padding:30px 0;font-size:clamp(22px,2.3vw,31px);line-height:1.35}
+.limits h2{margin-bottom:44px}.limits b{font:400 clamp(36px,4.4vw,64px)/1 var(--big)}
+.run{background:var(--lilac);color:var(--ink)}
+pre{font-size:clamp(14px,2vw,24px);line-height:1.9;background:var(--night);color:var(--lilac);padding:30px;border-radius:28px;white-space:pre-wrap;overflow-wrap:anywhere;margin:36px 0}
+.by{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:64px;border-top:3px solid var(--ink);padding-top:22px}
+@media(max-width:860px){.stage,.trio,.keeps,.limits p{grid-template-columns:minmax(0,1fr)}.ghost{height:300px;order:-1}.stage>svg{order:-1}.trio figure{max-width:420px;margin:auto}.trio figure:nth-child(2){padding:0}.file{flex-direction:column}.file div{flex:none!important;min-height:0;border-radius:0!important}.entry{flex-wrap:wrap}.entry input{flex-basis:100%;height:56px}.sec{padding:72px 0}ol li{grid-template-columns:64px minmax(0,1fr)}ol li::before{font-size:52px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style></head><body class="nojs">
+<header><div class="wrap"><h1>GhostVault</h1>
+<div class="stage"><div>
+<p class="lead">A file vault I built that destroys itself after 4 wrong passwords.</p>
+<div class="row"><a class="btn fill" href="https://github.com/Kavin-JS/ghostvault">Code on GitHub</a><a class="btn" href="#run">Run it</a></div>
+<form id="lock"><label for="pw">Try the lock</label><small>A simulation of the counting rule, with no files or encryption. The right password here is <b>boo</b>.</small>
+<div class="entry"><input id="pw" type="password" autocomplete="off" placeholder="Password"><button class="btn" id="unlock">Unlock</button></div>
+<div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="msg" role="status">Four wrong tries and it's gone.</p></form>
+</div><svg class="ghost" viewBox="32 17 64 80" role="img" aria-label="The GhostVault ghost, filled with random-looking bytes and holding a padlock">
+<clipPath id="g"><path d="M64 20c-18 0-30 13-30 30v44l10-8 10 8 10-8 10 8 10-8 10 8V50c0-17-12-30-30-30z"/></clipPath>
+<path class="skin" d="M64 20c-18 0-30 13-30 30v44l10-8 10 8 10-8 10 8 10-8 10 8V50c0-17-12-30-30-30z"/><g class="bytes" clip-path="url(#g)"><text x="34" y="22.0">a5 4d ca 18 25 30 bb 1d 6d 13 2c de</text><text x="34" y="25.6">d6 23 7b 2e d9 1e 3f 72 1f cb 19 71</text><text x="34" y="29.2">17 44 94 d6 49 3c 9d 5c 34 60 be 31</text><text x="34" y="32.8">20 1e 69 fe da a0 ee e8 b9 99 7f 5c</text><text x="34" y="36.4">7c 29 99 fd af e5 93 25 3c d6 54 af</text><text x="34" y="40.0">4d fa d7 14 27 a0 ae b3 fe e9 23 2f</text><text x="34" y="43.6">8a f2 21 1f 9e e4 91 c5 b1 0b ec b5</text><text x="34" y="47.2">56 3b fc 1e 6f 93 42 7e cb c8 fe 29</text><text x="34" y="50.8">55 e5 cd 8e 46 dc 8e d4 b7 c2 76 4d</text><text x="34" y="54.4">2a 5a 4d 76 77 06 f8 5d 86 90 02 4a</text><text x="34" y="58.0">d6 bd a3 40 1b e9 c8 cb cc c9 35 f6</text><text x="34" y="61.6">cd 1f 61 22 6a e1 53 38 ae 1a 34 00</text><text x="34" y="65.2">4d 33 ba 0d 24 6a c0 4c 81 b1 ba f2</text><text x="34" y="68.8">3e 3b f9 ee f5 f7 9f 2b 49 34 af 87</text><text x="34" y="72.4">f5 52 0b 69 b9 4b 0d 98 2e 85 bb 55</text><text x="34" y="76.0">b6 72 a8 72 63 7a cd 74 66 fc b6 0e</text><text x="34" y="79.6">0e 8f f1 84 63 b0 e4 b2 ba 29 70 34</text><text x="34" y="83.2">74 f0 64 ac 68 f7 00 f5 b0 2b 3d c6</text><text x="34" y="86.8">66 f4 5b de aa 2c ca ed cd 2b 51 57</text><text x="34" y="90.4">41 0e 4d ee 4a f2 b3 4f 43 0a 07 34</text><text x="34" y="94.0">47 de 63 6c 0e 80 6c 95 7b a6 84 d6</text></g>
+<circle cx="52" cy="52" r="5.5"/><circle cx="76" cy="52" r="5.5"/>
+<rect x="50" y="68" width="28" height="20" rx="4"/><path d="M56 68v-5a8 8 0 0 1 16 0v5" fill="none" stroke="var(--ink)" stroke-width="4"/>
+<path class="outline" d="M64 20c-18 0-30 13-30 30v44l10-8 10 8 10-8 10 8 10-8 10 8V50c0-17-12-30-30-30z" fill="none"/></svg></div></div></header>
 <main>
-<section class="sec container"><div class="try"><h2>Try the rule</h2><p class="lead" id="msg" aria-live="polite">4 tries left.</p><div class="btns"><button class="btn" id="bad">Enter a wrong password</button><button class="btn" id="good">Enter the right one</button><button class="btn" id="reset">Reset</button></div><p class="note mono">Simulation. No files, no encryption; it only shows the counting rule.</p></div></section>
-<section class="sec container"><h2>What it does</h2><ul class="rows"><li><span class="term">One vault</span><span>Open the app, type the password, your files are there. No project files or open dialogs.</span></li><li><span class="term">On disk</span><span>One encrypted file with no identifying header or magic bytes. Names and contents show only after unlocking.</span></li><li><span class="term">Self-destruct</span><span>The attempt is counted and written to disk before the password is checked, so killing the app does not give the try back.</span></li><li><span class="term">In memory</span><span>Unlocked files live in a RAM-backed folder and are zero-filled and removed on lock.</span></li><li><span class="term">Quiet</span><span>No config, no history, no telemetry, no network access.</span></li></ul></section>
-<section class="sec container"><h2>How it works</h2><pre class="file" tabindex="0">[1 byte attempts][16 byte salt][12 byte nonce][AES-256-GCM ciphertext + tag]
-                                              tar.gz of your files</pre><p class="note">The key comes from scrypt with n=2^17 (128 MiB), using the Python cryptography library. A failed 4th try overwrites the file twice and unlinks it.</p></section>
-<section class="sec container"><h2>What it does not stop</h2><ul class="rows warn"><li><span class="term">Copies</span><span>Someone who copies the file can reset the counter byte and guess offline. A long passphrase is the real protection.</span></li><li><span class="term">Old blocks</span><span>Wiping is best-effort. SSDs, copy-on-write filesystems and snapshots can keep old data.</span></li><li><span class="term">Live machine</span><span>While unlocked, your user, root and any malware can read the files.</span></li><li><span class="term">Audit</span><span>Not independently audited.</span></li></ul></section>
-<section class="sec container"><h2>Screens</h2><div class="shots"><figure><img src="shots/setup.png" alt="GhostVault app: First run" loading="lazy"><figcaption>First run</figcaption></figure><figure><img src="shots/unlocked.png" alt="GhostVault app: Unlocked, with made-up files" loading="lazy"><figcaption>Unlocked, with made-up files</figcaption></figure><figure><img src="shots/wrong-password.png" alt="GhostVault app: Wrong password" loading="lazy"><figcaption>Wrong password</figcaption></figure></div></section>
-<section class="sec container thin"><h2>Run it</h2><div style="min-width:0"><p class="note" style="margin:0 0 var(--space-lg)">Tested target: CachyOS with Hyprland. The installer is for Arch-based distros.</p><pre>git clone https://github.com/Kavin-JS/ghostvault
+<section class="sec"><div class="wrap"><h2>One file with no header</h2><p class="intro">There are no magic bytes, so it looks like random data. Names and contents show only after unlocking.</p>
+<div class="file"><div><b>1</b>byte: wrong attempts used, <span>now <strong id="count">0</strong> in the simulation</span></div><div><b>16</b>bytes of salt for scrypt</div><div><b>12</b>bytes of nonce</div><div><b>The rest</b>AES-256-GCM ciphertext and tag, holding a tar.gz of your files. The drawing is not to scale.</div></div></div></section>
+<section class="sec order"><div class="wrap"><h2>The try is counted first</h2><p class="intro">Killing the app mid-guess does not give the attempt back.</p>
+<ol><li>The app reads the vault file.</li><li>It adds one to the attempt byte and forces that to disk.</li><li>Only then does scrypt turn your password into a key (n=2^17, 128 MiB).</li><li>AES-256-GCM tries to open the vault, using the Python cryptography library.</li><li>Right password: the counter goes back to zero. Fourth wrong one: the file is overwritten twice with random bytes and unlinked.</li></ol></div></section>
+<section class="sec screens"><div class="wrap"><h2>The app itself</h2><p class="intro">A Linux desktop app in Python and Qt6. Open it, type the password, your files are there.</p>
+<div class="trio"><figure><img src="shots/setup.png" width="460" height="800" alt="First run screen asking for a new password twice" loading="lazy"><figcaption>First run</figcaption></figure><figure><img src="shots/unlocked.png" width="460" height="800" alt="Unlocked vault listing made-up files, with buttons to add files and lock" loading="lazy"><figcaption>Unlocked, with made-up files</figcaption></figure><figure><img src="shots/wrong-password.png" width="460" height="800" alt="Wrong password screen showing three of four dots left" loading="lazy"><figcaption>Wrong password</figcaption></figure></div></div></section>
+<section class="sec"><div class="wrap"><h2>What stays off disk</h2><div class="keeps"><div><h3>One vault</h3><p>No project files or open dialogs.</p></div><div><h3>In memory</h3><p>Unlocked files live in a RAM-backed folder and are zero-filled and removed on lock.</p></div><div><h3>Quiet</h3><p>No config, no history, no telemetry, no network access.</p></div><div><h3>Tested</h3><p>Unit tests for the vault logic and a headless QML smoke test: 17 test functions, <code>make test</code>. MIT licence.</p></div></div></div></section>
+<section class="sec limits"><div class="wrap"><h2>What it does not stop</h2><p><b>Copies</b><span>Someone who copies the file can reset the counter byte and guess offline. A long passphrase is the real protection.</span></p><p><b>Old blocks</b><span>Wiping is best-effort. SSDs, copy-on-write filesystems and snapshots can keep old data.</span></p><p><b>Live machine</b><span>While unlocked, your user, root and any malware can read the files.</span></p><p><b>Audit</b><span>Not independently audited.</span></p></div></section>
+<section class="sec run" id="run"><div class="wrap"><h2>Run it</h2><p class="intro">Tested target: CachyOS with Hyprland. The installer is for Arch-based distros.</p><pre>git clone https://github.com/Kavin-JS/ghostvault
 cd ghostvault
-./scripts/install.sh</pre><p class="note">The repo has unit tests for the vault logic and a headless QML smoke test (17 test functions, <code>make test</code>). MIT licence.</p></div></section>
-<footer class="sec"><div class="container"><h2>Source</h2><div class="btns"><a class="btn" href="https://github.com/Kavin-JS/ghostvault">Code on GitHub</a><a class="btn" href="https://kavinjs.me">kavinjs.me</a><a class="btn" href="#top">Back to top</a></div><p class="by">Built by Kavin J S</p></div></footer>
+./scripts/install.sh</pre><div class="row"><a class="btn fill" href="https://github.com/Kavin-JS/ghostvault">Code on GitHub</a></div><div class="by"><span>Built by Kavin J S</span><a href="https://kavinjs.me">kavinjs.me</a></div></div></section>
 </main>
-<script>function fit(){document.querySelectorAll('[data-fit]').forEach(el=>{el.style.fontSize='100px';const s=getComputedStyle(el.parentElement),room=el.parentElement.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);el.style.fontSize=Math.min(100*room/el.offsetWidth,innerHeight*.28)+'px'})}
-document.fonts.ready.then(fit);addEventListener('resize',fit);fit();
-let used=0;const $=i=>document.getElementById(i),say=(t,d)=>{$('msg').textContent=t;$('bad').disabled=$('good').disabled=d};
-$('bad').onclick=()=>{used++;used<4?say('Wrong password. '+(4-used)+' attempt(s) left.'):say('Vault destroyed: overwritten with random data and deleted.',true)};
-$('good').onclick=()=>{used=0;say('Unlocked. The counter is back to zero: 4 tries left.')};
-$('reset').onclick=()=>{used=0;say('4 tries left.')};</script>
-
-</body>
-</html>
+<script>
+document.body.classList.remove('nojs');
+const $=i=>document.getElementById(i),dots=document.querySelectorAll('.dots i'),bytes=[...document.querySelectorAll('.bytes text')];
+const original=bytes.map(t=>t.textContent);let used=0,gone=false;
+const rnd=()=>Array.from({length:12},()=>(Math.random()*256|0).toString(16).padStart(2,'0')).join(' ');
+function show(m,bad){$('msg').textContent=m;$('msg').className=bad?'bad':'';$('count').textContent=used;dots.forEach((d,i)=>d.className=i>=4-used?'spent':'')}
+function wipe(){gone=true;$('pw').disabled=true;$('unlock').textContent='New vault';
+const end=()=>document.body.classList.add('gone');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return end();
+let n=0;const t=setInterval(()=>{bytes.forEach(b=>b.textContent=rnd());if(++n>14){clearInterval(t);end()}},80)}
+$('lock').onsubmit=e=>{e.preventDefault();
+if(gone){gone=false;used=0;document.body.classList.remove('gone');bytes.forEach((b,i)=>b.textContent=original[i]);$('pw').disabled=false;$('unlock').textContent='Unlock';return show("Four wrong tries and it's gone.")}
+const v=$('pw').value;if(!v)return show('Type a password first.',true);$('pw').value='';
+if(v==='boo'){used=0;return show('Unlocked. The counter is back to zero.')}
+used++;if(used<4)return show('Wrong password. '+(4-used)+(used<3?' attempts':' attempt')+' left.',true);
+show('Too many wrong attempts. The vault has been destroyed.',true);wipe()};
+</script>
+</body></html>
