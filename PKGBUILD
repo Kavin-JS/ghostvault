@@ -1,10 +1,10 @@
-# Maintainer: YOUR NAME <you@example.com>
+# Maintainer: Kavin J S
 pkgname=ghostvault
 pkgver=1.0.0
 pkgrel=1
 pkgdesc="Password-protected file vault with self-destruct (Qt6/QML)"
 arch=('any')
-url="https://github.com/YOUR_USERNAME/ghostvault"
+url="https://github.com/Kavin-JS/ghostvault"
 license=('MIT')
 depends=('python' 'pyside6' 'qt6-declarative' 'qt6-svg' 'qt6-wayland' 'python-cryptography')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
